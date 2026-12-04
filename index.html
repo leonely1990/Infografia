@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infografía · Complejidad · Paradigmas Emergentes</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root{
+    --azul:#2563eb;--azul-oscuro:#1e3a8a;--azul-claro:#eff6ff;
+    --verde:#059669;--verde-oscuro:#065f46;--verde-claro:#ecfdf5;
+    --naranja:#ea580c;--naranja-claro:#fff7ed;
+    --morado:#7c3aed;--morado-claro:#f5f3ff;
+    --rosa:#db2777;--rojo:#dc2626;--rojo-claro:#fef2f2;
+    --gris-texto:#334155;--gris-claro:#64748b;
+    --gris-borde:#e2e8f0;--fondo-suave:#f8fafc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;color:var(--gris-texto);line-height:1.5;-webkit-font-smoothing:antialiased;font-size:13px;background:#cbd5e1;}
+  .page{width:210mm;min-height:297mm;background:#fff;margin:24px auto;padding:14mm 14mm 10mm;box-shadow:0 12px 40px rgba(0,0,0,.18);position:relative;overflow:hidden;page-break-after:always;display:flex;flex-direction:column;}
+  .page:last-child{page-break-after:auto;}
+  @media print{body{background:#fff;} .page{margin:0;box-shadow:none;}}
+
+  /* ============ PORTADA ============ */
+  .cover{background:linear-gradient(155deg,#0f172a 0%,#1e3a8a 40%,#2563eb 70%,#7c3aed 100%);color:#fff;justify-content:space-between;padding:16mm;}
+  .cover::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,rgba(139,92,246,.35),transparent 45%),radial-gradient(circle at 85% 80%,rgba(79,140,255,.35),transparent 50%);pointer-events:none;}
+  .cover>*{position:relative;z-index:1;}
+  .cover .institucional{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.25);}
+  .cover .logo-slot{width:64px;height:64px;border-radius:12px;border:2px dashed rgba(255,255,255,.5);display:grid;place-items:center;font-size:9px;text-align:center;color:rgba(255,255,255,.8);padding:6px;flex-shrink:0;line-height:1.2;letter-spacing:.5px;}
+  .cover .inst-texto{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;opacity:.8;}
+  .cover .inst-texto strong{display:block;font-size:15px;opacity:1;letter-spacing:.5px;margin-bottom:4px;text-transform:none;}
+  .cover .main-title{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:22px;padding:20px 0;}
+  .cover .kicker{font-size:11px;letter-spacing:4px;text-transform:uppercase;opacity:.85;padding:8px 20px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.05);}
+  .cover h1{font-size:44px;font-weight:800;line-height:1.05;letter-spacing:-1px;max-width:95%;background:linear-gradient(120deg,#fff 20%,#bfdbfe 70%,#c4b5fd 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  .cover .sub{font-size:14px;opacity:.9;max-width:80%;line-height:1.6;}
+  .cover .puzzle-deco{display:flex;gap:14px;margin-top:24px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35));}
+  .cover .puzzle-deco svg{width:46px;height:46px;}
+  .cover .student-card{background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:20px 24px;display:grid;grid-template-columns:auto 1fr;gap:6px 20px;font-size:13px;}
+  .cover .student-card .label{opacity:.75;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;align-self:center;font-weight:600;}
+  .cover .student-card .value{font-weight:600;font-size:14px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.3);}
+  .cover .footer-nota{text-align:center;font-size:10px;opacity:.65;margin-top:14px;letter-spacing:2px;text-transform:uppercase;}
+
+  /* ============ COMMON ============ */
+  .section-head{display:flex;align-items:center;gap:16px;margin-bottom:16px;padding-bottom:14px;border-bottom:2px solid var(--gris-borde);}
+  .section-badge{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff;flex-shrink:0;box-shadow:0 6px 16px rgba(0,0,0,.15);}
+  .section-badge.p1{background:linear-gradient(135deg,#2563eb,#7c3aed);}
+  .section-badge.p2{background:linear-gradient(135deg,#059669,#2563eb);}
+  .section-badge.p3{background:linear-gradient(135deg,#ea580c,#db2777);}
+  .section-head h2{font-size:22px;color:var(--azul-oscuro);line-height:1.15;font-weight:800;}
+  .section-head .sub{font-size:11px;color:var(--gris-claro);margin-top:4px;letter-spacing:1px;text-transform:uppercase;font-weight:600;}
+  .page-footer{margin-top:auto;padding-top:10px;border-top:1px solid var(--gris-borde);display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--gris-claro);letter-spacing:1.5px;text-transform:uppercase;font-weight:600;}
+
+  /* ============ PARTE I ============ */
+  .definicion-box{background:linear-gradient(135deg,#eff6ff,#f5f3ff);border-left:4px solid var(--azul);padding:14px 18px;border-radius:0 12px 12px 0;margin-bottom:18px;font-size:13px;line-height:1.6;}
+  .definicion-box strong{color:var(--azul-oscuro);}
+  .hl{background:linear-gradient(90deg,#fbbf24,#f59e0b);padding:2px 8px;border-radius:4px;color:#78350f;font-weight:800;font-size:11px;letter-spacing:.5px;text-transform:uppercase;}
+  .contrast-wrap{display:grid;grid-template-columns:1fr 44px 1fr;gap:10px;align-items:stretch;margin-bottom:16px;}
+  .contrast-side{border-radius:16px;padding:16px 14px;display:flex;flex-direction:column;border:2px solid;}
+  .contrast-side.trad{border-color:#fecaca;background:#fef2f2;}
+  .contrast-side.compl{border-color:#a7f3d0;background:#f0fdf4;}
+  .contrast-side h3{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;display:flex;align-items:center;gap:8px;font-weight:800;}
+  .contrast-side.trad h3{color:#b91c1c;}
+  .contrast-side.compl h3{color:var(--verde-oscuro);}
+  .contrast-side h3 .dot{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px rgba(0,0,0,.08);}
+  .puzzle-visual{display:flex;justify-content:center;align-items:center;min-height:120px;margin-bottom:12px;padding:8px 0;position:relative;}
+  .puzzle-visual.scattered{gap:16px;}
+  .puzzle-visual.scattered svg{width:56px;height:56px;filter:drop-shadow(0 4px 8px rgba(220,38,38,.25));}
+  .puzzle-visual.scattered svg:nth-child(1){transform:rotate(-18deg) translateY(-4px);}
+  .puzzle-visual.scattered svg:nth-child(2){transform:rotate(14deg) translateY(6px);}
+  .puzzle-visual.scattered svg:nth-child(3){transform:rotate(-10deg) translateY(-2px);}
+  .puzzle-visual.assembled{display:grid;grid-template-columns:1fr 1fr;gap:0;width:120px;margin:0 auto;}
+  .puzzle-visual.assembled svg{width:60px;height:60px;filter:drop-shadow(0 4px 10px rgba(5,150,105,.25));}
+  .puzzle-visual.assembled::after{content:'✦';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:20px;color:#fff;text-shadow:0 0 12px #fbbf24,0 0 4px #f59e0b;z-index:2;pointer-events:none;animation:glow 2s ease-in-out infinite;}
+  @keyframes glow{0%,100%{opacity:.7;}50%{opacity:1;}}
+  .contrast-side p{font-size:11.5px;line-height:1.5;margin-bottom:10px;flex:1;color:var(--gris-texto);}
+  .contrast-verdict{padding:8px 10px;border-radius:8px;font-size:10px;font-weight:800;text-align:center;text-transform:uppercase;letter-spacing:.8px;}
+  .trad .contrast-verdict{background:#fee2e2;color:#991b1b;}
+  .compl .contrast-verdict{background:#dcfce7;color:#166534;}
+  .arrow-mid{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;color:var(--azul);}
+  .arrow-mid svg{width:32px;height:32px;}
+  .arrow-mid span{font-size:8.5px;text-transform:uppercase;letter-spacing:1px;font-weight:800;color:var(--azul-oscuro);text-align:center;writing-mode:vertical-rl;line-height:1.4;}
+  .ejemplo-box{background:var(--fondo-suave);border:1.5px dashed var(--azul);border-radius:12px;padding:14px 18px;font-size:12px;line-height:1.6;position:relative;}
+  .ejemplo-box::before{content:'💡';position:absolute;top:-12px;left:16px;background:#fff;padding:0 8px;font-size:16px;}
+  .ejemplo-box strong{color:var(--azul-oscuro);}
+
+  /* ============ PARTE II ============ */
+  .tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;}
+  .tool-card{border-radius:12px;padding:12px 12px;display:flex;gap:10px;align-items:flex-start;border:1.5px solid;background:#fff;transition:transform .2s;}
+  .tool-icon{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;box-shadow:0 4px 10px rgba(0,0,0,.15);}
+  .tool-icon svg{width:22px;height:22px;}
+  .tool-card.alloy{border-color:#c4b5fd;background:var(--morado-claro);}
+  .tool-card.alloy .tool-icon{background:linear-gradient(135deg,#7c3aed,#a855f7);}
+  .tool-card.prom{border-color:#fecaca;background:var(--naranja-claro);}
+  .tool-card.prom .tool-icon{background:linear-gradient(135deg,#e6522c,#f97316);}
+  .tool-card.loki{border-color:#fde68a;background:#fffbeb;}
+  .tool-card.loki .tool-icon{background:linear-gradient(135deg,#d97706,#f59e0b);}
+  .tool-card.graf{border-color:#fed7aa;background:var(--naranja-claro);}
+  .tool-card.graf .tool-icon{background:linear-gradient(135deg,#f46800,#fb923c);}
+  .tool-card h4{font-size:12px;font-weight:800;margin-bottom:3px;letter-spacing:.3px;}
+  .tool-card.alloy h4{color:#5b21b6;}
+  .tool-card.prom h4{color:#b91c1c;}
+  .tool-card.loki h4{color:#92400e;}
+  .tool-card.graf h4{color:#9a3412;}
+  .tool-card p{font-size:10.5px;line-height:1.45;color:var(--gris-texto);}
+  .flow-diagram{display:flex;align-items:center;justify-content:space-around;gap:4px;margin:16px 0;padding:14px 10px;background:linear-gradient(135deg,var(--fondo-suave),#eff6ff);border-radius:14px;border:1px solid var(--gris-borde);}
+  .flow-step{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;text-align:center;}
+  .flow-step .icon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.18);}
+  .flow-step .icon svg{width:22px;height:22px;}
+  .flow-step .icon.c1{background:linear-gradient(135deg,#7c3aed,#a855f7);}
+  .flow-step .icon.c2{background:linear-gradient(135deg,#e6522c,#d97706);}
+  .flow-step .icon.c3{background:linear-gradient(135deg,#f46800,#fb923c);}
+  .flow-step .icon.c4{background:linear-gradient(135deg,#059669,#2563eb);}
+  .flow-step .label{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--gris-texto);line-height:1.2;}
+  .flow-arrow{color:var(--azul);font-size:18px;font-weight:800;padding:0 2px;}
+  .code-example{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px 16px;font-family:'Consolas','Monaco',monospace;font-size:11px;line-height:1.7;margin-bottom:12px;}
+  .code-example .label-line{color:#94a3b8;font-size:9px;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;display:block;font-family:'Segoe UI',sans-serif;font-weight:700;}
+  .code-example .val{color:#fbbf24;font-weight:700;}
+  .code-example .lbl{color:#a78bfa;}
+  .code-example .str{color:#86efac;}
+  .code-example .comment{color:#64748b;font-style:italic;}
+  .problem-box{background:linear-gradient(135deg,#ecfdf5,#eff6ff);border:1.5px solid #a7f3d0;border-radius:12px;padding:14px 16px;font-size:11.5px;line-height:1.55;}
+  .problem-box h4{color:var(--verde-oscuro);font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;display:flex;align-items:center;gap:6px;font-weight:800;}
+  .problem-box strong{color:var(--verde-oscuro);}
+
+  /* ============ PARTE III ============ */
+  .synthesis{background:linear-gradient(135deg,#fff7ed,#fef2f2,#f5f3ff);border-radius:20px;padding:32px 34px 28px;position:relative;border:2px solid #fed7aa;flex:1;display:flex;flex-direction:column;justify-content:center;}
+  .synthesis::before{content:'"';position:absolute;top:-12px;left:20px;font-size:110px;font-family:Georgia,serif;color:rgba(234,88,12,.18);line-height:1;font-weight:800;}
+  .synthesis-text{font-size:15px;line-height:1.8;color:var(--gris-texto);position:relative;z-index:1;}
+  .synthesis-text strong{color:var(--naranja);}
+  .synthesis-text .hl-orange{background:linear-gradient(90deg,#ea580c,#db2777);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:800;}
+  .paradigmas-chips{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;justify-content:center;}
+  .chip{padding:8px 16px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;border:1.5px solid;display:flex;align-items:center;gap:6px;}
+  .chip.identidad{color:#7c3aed;border-color:#c4b5fd;background:#f5f3ff;}
+  .chip.autonomia{color:#059669;border-color:#a7f3d0;background:#ecfdf5;}
+  .chip.sostenibilidad{color:#2563eb;border-color:#bfdbfe;background:#eff6ff;}
+  .chip .dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
+  .balance-visual{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px 0 6px;flex-wrap:wrap;}
+  .balance-side{text-align:center;padding:14px 18px;border-radius:12px;min-width:140px;}
+  .balance-side.left{background:#eff6ff;border:1.5px solid #bfdbfe;}
+  .balance-side.right{background:#ecfdf5;border:1.5px solid #a7f3d0;}
+  .balance-side .icon{font-size:22px;margin-bottom:4px;}
+  .balance-side .t{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;}
+  .balance-side.left .t{color:#1e40af;}
+  .balance-side.right .t{color:var(--verde-oscuro);}
+  .balance-side .d{font-size:10px;color:var(--gris-claro);margin-top:3px;font-weight:600;}
+  .balance-eq{font-size:24px;font-weight:800;color:var(--naranja);}
+</style>
+</head>
+<body>
+
+<!-- ============ PORTADA ============ -->
+<div class="page cover">
+  <div class="institucional">
+    <div class="logo-slot">
+        <img src="https://www.uneti.edu.ve/campus/pluginfile.php/1/theme_edash/main_logo/1795618408/Dise%C3%B1o%20sin%20t%C3%ADtulo%20%284%29.png" alt="">
+    </div>
+
+    <div class="inst-texto" style="text-align: center;">
+      <strong>Repúbluca Bolivariana de Venezuela<br>Ministerio del Poder Popular para la Educación Universitaria<br>Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI)</strong>
+      Unidad Curricular: Formación Sociocrítica
+    </div>
+  </div>
+  <div class="main-title">
+    <span class="kicker">Infografía Digital · Paradigmas Emergentes</span>
+    <h1>La Complejidad:<br>del Pensamiento Clásico a la Mirada Sistémica</h1>
+    <p class="sub">Ruptura de paradigmas aplicada al contexto tecnológico del Stack PLGA</p>
+    <div class="puzzle-deco">
+      <svg viewBox="0 0 100 100"><path d="M12,12 L36,12 C36,5 42,2 50,2 C58,2 64,5 64,12 L88,12 L88,36 C95,36 100,42 100,50 C100,58 95,64 88,64 L88,88 L64,88 C64,95 58,100 50,100 C42,100 36,95 36,88 L12,88 L12,64 C5,64 0,58 0,50 C0,42 5,36 12,36 Z" fill="#93c5fd"/></svg>
+      <svg viewBox="0 0 100 100"><path d="M12,12 L36,12 C36,5 42,2 50,2 C58,2 64,5 64,12 L88,12 L88,36 C95,36 100,42 100,50 C100,58 95,64 88,64 L88,88 L64,88 C64,95 58,100 50,100 C42,100 36,95 36,88 L12,88 L12,64 C5,64 0,58 0,50 C0,42 5,36 12,36 Z" fill="#86efac"/></svg>
+      <svg viewBox="0 0 100 100"><path d="M12,12 L36,12 C36,5 42,2 50,2 C58,2 64,5 64,12 L88,12 L88,36 C95,36 100,42 100,50 C100,58 95,64 88,64 L88,88 L64,88 C64,95 58,100 50,100 C42,100 36,95 36,88 L12,88 L12,64 C5,64 0,58 0,50 C0,42 5,36 12,36 Z" fill="#fcd34d"/></svg>
+      <svg viewBox="0 0 100 100"><path d="M12,12 L36,12 C36,5 42,2 50,2 C58,2 64,5 64,12 L88,12 L88,36 C95,36 100,42 100,50 C100,58 95,64 88,64 L88,88 L64,88 C64,95 58,100 50,100 C42,100 36,95 36,88 L12,88 L12,64 C5,64 0,58 0,50 C0,42 5,36 12,36 Z" fill="#f9a8d4"/></svg>
+    </div>
+  </div>
+  <div class="student-card">
+    <div class="label">Nombre</div><div class="value">Leonel Ramon</div>
+    <div class="label">Apellido</div><div class="value">Yamin Silva</div>
+    <div class="label">Cédula</div><div class="value">V-20.385.493</div>
+  </div>
+  <div class="footer-nota">Sesión Didáctica 1 · Lección 1 · Ampliemos nuestra Cosmovisión</div>
+</div>
+
+<!-- ============ PARTE I ============ -->
+<div class="page">
+  <div class="section-head">
+    <div class="section-badge p1">I</div>
+    <div><h2>Contraste Teórico</h2><div class="sub">Complejidad vs. Enfoque Tradicional</div></div>
+  </div>
+
+  <div class="definicion-box">
+    <strong>La complejidad</strong> es como un rompecabezas: una pieza sola no dice nada; cuando todas encajan, aparece una imagen que no estaba en ninguna pieza por separado. Eso es una <span class="hl">Propiedad Emergente</span> — algo que <strong>surge de las conexiones</strong>, no de las partes.
+  </div>
+
+  <div class="contrast-wrap">
+    <div class="contrast-side trad">
+      <h3><span class="dot"></span> Enfoque Tradicional</h3>
+      <div class="puzzle-visual scattered">
+        <svg viewBox="0 0 100 100"><path d="M12,12 L36,12 C36,5 42,2 50,2 C58,2 64,5 64,12 L88,12 L88,36 C95,36 100,42 100,50 C100,58 95,64 88,64 L88,88 L64,88 C64,95 58,100 50,100 C42,100 36,95 36,88 L12,88 L12,64 C5,64 0,58 0,50 C0,42 5,36 12,36 Z" fill="#fca5a5"/><text x="50" y="60" text-anchor="middle" font-size="34" font-weight="800" fill="#991b1b">✓</text></svg>
+        <svg viewBox="0 0 100 100"><path d="M12,12 L36,12 C36,5 42,2 50,2 C58,2 64,5 64,12 L88,12 L88,36 C95,36 100,42 100,50 C100,58 95,64 88,64 L88,88 L64,88 C64,95 58,100 50,100 C42,100 36,95 36,88 L12,88 L12,64 C5,64 0,58 0,50 C0,42 5,36 12,36 Z" fill="#fca5a5"/><text x="50" y="60" text-anchor="middle" font-size="34" font-weight="800" fill="#991b1b">✓</text></svg>
+        <svg viewBox="0 0 100 100"><path d="M12,12 L36,12 C36,5 42,2 50,2 C58,2 64,5 64,12 L88,12 L88,36 C95,36 100,42 100,50 C100,58 95,64 88,64 L88,88 L64,88 C64,95 58,100 50,100 C42,100 36,95 36,88 L12,88 L12,64 C5,64 0,58 0,50 C0,42 5,36 12,36 Z" fill="#fca5a5"/><text x="50" y="60" text-anchor="middle" font-size="34" font-weight="800" fill="#991b1b">✓</text></svg>
+      </div>
+      <p>Cada pieza se analiza aislada. Si cada parte está bien, se asume que el sistema completo también.</p>
+      <div class="contrast-verdict">"Todo bien… pero falla"</div>
+    </div>
+
+    <div class="arrow-mid">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Cambio<br>de<br>mirada</span>
+    </div>
+
+    <div class="contrast-side compl">
+      <h3><span class="dot"></span> Paradigma de Complejidad</h3>
+      <div class="puzzle-visual assembled">
+        <svg viewBox="0 0 100 100"><path d="M12,12 L36,12 C36,5 42,2 50,2 C58,2 64,5 64,12 L88,12 L88,36 C95,36 100,42 100,50 C100,58 95,64 88,64 L88,88 L64,88 C64,95 58,100 50,100 C42,100 36,95 36,88 L12,88 L12,64 C5,64 0,58 0,50 C0,42 5,36 12,36 Z" fill="#60a5fa"/></svg>
+        <svg viewBox="0 0 100 100"><path d="M12,12 L36,12 C36,5 42,2 50,2 C58,2 64,5 64,12 L88,12 L88,36 C95,36 100,42 100,50 C100,58 95,64 88,64 L88,88 L64,88 C64,95 58,100 50,100 C42,100 36,95 36,88 L12,88 L12,64 C5,64 0,58 0,50 C0,42 5,36 12,36 Z" fill="#34d399"/></svg>
+        <svg viewBox="0 0 100 100"><path d="M12,12 L36,12 C36,5 42,2 50,2 C58,2 64,5 64,12 L88,12 L88,36 C95,36 100,42 100,50 C100,58 95,64 88,64 L88,88 L64,88 C64,95 58,100 50,100 C42,100 36,95 36,88 L12,88 L12,64 C5,64 0,58 0,50 C0,42 5,36 12,36 Z" fill="#fbbf24"/></svg>
+        <svg viewBox="0 0 100 100"><path d="M12,12 L36,12 C36,5 42,2 50,2 C58,2 64,5 64,12 L88,12 L88,36 C95,36 100,42 100,50 C100,58 95,64 88,64 L88,88 L64,88 C64,95 58,100 50,100 C42,100 36,95 36,88 L12,88 L12,64 C5,64 0,58 0,50 C0,42 5,36 12,36 Z" fill="#f472b6"/></svg>
+      </div>
+      <p>Las piezas se entienden por sus conexiones. El comportamiento del todo emerge de la interacción.</p>
+      <div class="contrast-verdict">"El todo emerge del conjunto"</div>
+    </div>
+  </div>
+
+  <div class="ejemplo-box">
+    <strong>Ejemplo cotidiano:</strong> cada servicio de una página web puede mostrar métricas normales por separado, pero los usuarios reportan lentitud. El problema no está en una pieza: <strong>aparece de cómo se conectan entre ellas</strong>.
+  </div>
+
+  <div class="page-footer"><span>Parte I · Contraste Teórico</span><span>01</span></div>
+</div>
+
+<!-- ============ PARTE II ============ -->
+<div class="page">
+  <div class="section-head">
+    <div class="section-badge p2">II</div>
+    <div><h2>Aplicación en Informática</h2><div class="sub">Complejidad aplicada al Stack PLGA</div></div>
+  </div>
+
+  <div class="tools-grid">
+    <div class="tool-card alloy">
+      <div class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 3 L20 7.5 L20 16.5 L12 21 L4 16.5 L4 7.5 Z"/><path d="M12 8 L16 10.5 L16 13.5 L12 16 L8 13.5 L8 10.5 Z" fill="white" stroke="none"/></svg></div>
+      <div><h4>Alloy</h4><p>Recoge y envía valores con etiquetas. Un dato solo no dice nada; con contexto, cobra sentido.</p></div>
+    </div>
+    <div class="tool-card prom">
+      <div class="tool-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M12 2c0 3-3 4-3 7 0 1.5.5 2.5.5 2.5S9 10 10 9c0 3-1 5-1 7 0 2 1 4 3 4 0-2 0-3 1-5 0 0 0 4 2 5 2-1 2-4 2-6 0-3-3-4-5-8z"/></svg></div>
+      <div><h4>Prometheus</h4><p>Almacena y organiza métricas añadiendo etiquetas para clasificar la información.</p></div>
+    </div>
+    <div class="tool-card loki">
+      <div class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4 L14 4 L20 10 L20 20 L4 20 Z"/><path d="M14 4 L14 10 L20 10"/><path d="M8 14 L16 14 M8 17 L13 17"/></svg></div>
+      <div><h4>Loki</h4><p>Almacena registros (logs) con etiquetas, para entender el contexto de cada evento.</p></div>
+    </div>
+    <div class="tool-card graf">
+      <div class="tool-icon"><svg viewBox="0 0 24 24" fill="white"><rect x="3" y="14" width="4" height="7" rx="1"/><rect x="10" y="9" width="4" height="12" rx="1"/><rect x="17" y="4" width="4" height="17" rx="1"/></svg></div>
+      <div><h4>Grafana</h4><p>Visualiza y cruza métricas y logs. Es donde el estado del sistema cobra sentido.</p></div>
+    </div>
+  </div>
+
+  <div class="flow-diagram">
+    <div class="flow-step">
+      <div class="icon c1"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 3 L20 7.5 L20 16.5 L12 21 L4 16.5 L4 7.5 Z"/></svg></div>
+      <div class="label">Alloy<br>recolecta</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <div class="icon c2"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="4" width="18" height="5" rx="1"/><rect x="3" y="10" width="18" height="5" rx="1"/><rect x="3" y="16" width="18" height="5" rx="1"/><circle cx="6.5" cy="6.5" r="1" fill="white"/><circle cx="6.5" cy="12.5" r="1" fill="white"/><circle cx="6.5" cy="18.5" r="1" fill="white"/></svg></div>
+      <div class="label">Prom + Loki<br>almacenan</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <div class="icon c3"><svg viewBox="0 0 24 24" fill="white"><rect x="3" y="14" width="4" height="7" rx="1"/><rect x="10" y="9" width="4" height="12" rx="1"/><rect x="17" y="4" width="4" height="17" rx="1"/></svg></div>
+      <div class="label">Grafana<br>visualiza</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <div class="icon c4"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+      <div class="label">Diagnóstico<br>del conjunto</div>
+    </div>
+  </div>
+
+  <div class="code-example">
+    <span class="label-line">▸ Ejemplo real · Un dato con contexto</span>
+    <span class="comment"># Sin etiquetas, un número no significa nada</span><br>
+    <span class="val">5778400</span>  <span class="comment">← ¿qué es esto?</span><br><br>
+    <span class="comment"># Con etiquetas, cobra sentido</span><br>
+    <span class="lbl">uptime</span> = <span class="val">5778400</span><br>
+    <span class="lbl">server</span> = <span class="str">"web-prod-01"</span><br>
+    <span class="lbl">service</span> = <span class="str">"api"</span>  <span class="lbl">ip</span> = <span class="str">"10.0.0.14"</span><br>
+    <span class="comment"># → 5.778.400 s encendido ≈ 66 días</span>
+  </div>
+
+  <div class="problem-box">
+    <h4>🔍 ¿Cómo resuelve un problema real?</h4>
+    Si un servicio falla y su CPU parece normal, el enfoque aislado diría <em>"está bien"</em>. Pero al <strong>correlacionar</strong> logs de Loki con métricas de Prometheus y etiquetas de Alloy en Grafana, se descubre que <strong>otro servicio le envía demasiadas peticiones</strong>. El origen no estaba en la pieza que falló, sino en la <strong>relación entre piezas</strong>.
+  </div>
+
+  <div class="page-footer"><span>Parte II · Aplicación en Informática</span><span>02</span></div>
+</div>
+
+<!-- ============ PARTE III ============ -->
+<div class="page">
+  <div class="section-head">
+    <div class="section-badge p3">III</div>
+    <div><h2>Síntesis Analítica</h2><div class="sub">El equilibrio entre orden y flexibilidad</div></div>
+  </div>
+
+  <div class="synthesis">
+    <div class="synthesis-text">
+      Unir el <strong>orden de lo tradicional</strong> con la <span class="hl-orange">flexibilidad de los nuevos paradigmas</span> nos permite construir tecnologías más humanas y responsables. El orden de lo tradicional nos da base y estabilidad: las métricas, reglas y control. Mientras que la flexibilidad ayuda a adaptarse cuando un sistema interconectado cambia o falla de forma inesperada. Una tecnología que solo obedece se vuelve rígida y frágil ante el caos; una que solo ofrece caos carece de dirección. <span class="hl-orange">El equilibrio entre ambos es lo que permite crear sistemas que sobreviven al mundo real.</span>
+    </div>
+
+    <div class="paradigmas-chips">
+      <div class="chip identidad"><span class="dot"></span>Identidad</div>
+      <div class="chip autonomia"><span class="dot"></span>Autonomía</div>
+      <div class="chip sostenibilidad"><span class="dot"></span>Sostenibilidad</div>
+    </div>
+
+    <div class="balance-visual">
+      <div class="balance-side left">
+        <div class="icon">⚙️</div>
+        <div class="t">Orden clásico</div>
+        <div class="d">Métricas · Reglas · Control</div>
+      </div>
+      <div class="balance-eq">+</div>
+      <div class="balance-side right">
+        <div class="icon">🌱</div>
+        <div class="t">Flexibilidad emergente</div>
+        <div class="d">Adaptación · Autonomía</div>
+      </div>
+      <div class="balance-eq">=</div>
+      <div class="balance-side left" style="background:linear-gradient(135deg,#fff7ed,#fef2f2);border-color:#fed7aa;">
+        <div class="icon">🛡️</div>
+        <div class="t" style="color:#9a3412;">Tecnología resiliente</div>
+        <div class="d">Humana y responsable</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer"><span>Parte III · Síntesis Analítica</span><span>03</span></div>
+</div>
+
+</body>
+</html>
